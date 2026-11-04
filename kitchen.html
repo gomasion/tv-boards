@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キッチンボード｜レシピ</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background:#141210; color:#f5efe4;
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;
+    overflow:hidden;
+  }
+  .page { display:none; height:100vh; padding:4vh 5vw; flex-direction:column; }
+  .page.active { display:flex; }
+  h1 { font-size:clamp(34px,5.2vw,72px); line-height:1.2; margin-bottom:2.2vh; color:#ffd98a; }
+  h2 { font-size:clamp(22px,3vw,40px); color:#9fd6a4; margin:2vh 0 1vh; }
+  .meta { font-size:clamp(18px,2.2vw,30px); color:#cbbfa8; margin-bottom:1vh; }
+  ul, ol { margin-left:1.4em; }
+  li { font-size:clamp(22px,2.9vw,42px); line-height:1.55; margin-bottom:1.1vh; }
+  .ing li { margin-bottom:0.6vh; }
+  b { color:#ffd98a; }
+  .nav {
+    position:fixed; left:0; right:0; bottom:0; height:7vh;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 3vw; background:rgba(0,0,0,0.55);
+    font-size:clamp(16px,2vw,28px); color:#cbbfa8;
+  }
+  .nav .pos { color:#f5efe4; }
+  .index li { cursor:pointer; }
+  .index li:hover { color:#ffd98a; }
+  .big { font-size:clamp(26px,3.4vw,48px); }
+</style>
+</head>
+<body>
+
+<!-- 一覧 -->
+<div class="page active" id="p0">
+  <h1>キッチンボード</h1>
+  <p class="meta">リモコンの左右キーでページ送り／数字キーで直接ジャンプ</p>
+  <ol class="index">
+    <li data-go="1">チャーハン（パックご飯＋卵＋チャーシュー）</li>
+    <li data-go="2">焼きそば（中華鍋・粉ソースは水に溶かす）</li>
+    <li data-go="3">回鍋肉風キャベツ</li>
+    <li data-go="4">チンゲン菜のオイスターソース炒め</li>
+    <li data-go="5">無限キャベツ風</li>
+  </ol>
+</div>
+
+<!-- 1 チャーハン -->
+<div class="page" id="p1">
+  <h1>チャーハン</h1>
+  <p class="meta">パックご飯1個分／中華鍋・強火・短時間勝負</p>
+  <h2>材料</h2>
+  <ul class="ing">
+    <li>パックご飯 1個、卵 2個、チャーシュー 約60g（1cm角）</li>
+    <li>長ネギ 1/2〜1本（白＝最初、青＝最後に分ける）</li>
+    <li>塩 小さじ1/3、鶏ガラスープの素 小さじ1、白こしょう 少々（小皿に準備）</li>
+    <li>醤油 小さじ1、油 大さじ3弱（油ならし用＋仕上げ用含む）</li>
+  </ul>
+  <h2>手順</h2>
+  <ol>
+    <li>ご飯はレンチン後、平皿に広げて<b>2〜3分湯気を逃がす</b></li>
+    <li>溶き卵2個を混ぜ、<b>鍋に入れる直前にほぐしておく</b></li>
+    <li>鍋を煙が出るまで熱し、油を回して一度戻す（油の膜）→新しい油を入れる</li>
+    <li><b>白ネギ</b>を10秒炒める→卵ご飯を入れ、押し付けて10秒焼く→返す、を繰り返す</li>
+    <li>チャーシューを加えて30秒。塩と鶏ガラを振る</li>
+    <li>醤油は<b>鍋の縁から</b>回しかける→<b>青ネギ</b>→仕上げ油小さじ1で完成</li>
+  </ol>
+</div>
+
+<!-- 2 焼きそば -->
+<div class="page" id="p2">
+  <h1>焼きそば</h1>
+  <p class="meta">チルド麺1玉＋チャーシュー／中華鍋・合言葉は「触らない勇気」</p>
+  <h2>材料</h2>
+  <ul class="ing">
+    <li>焼きそば麺 1玉（蒸し麺）、付属の粉ソース 1袋</li>
+    <li>チャーシュー 薄切り、水 <b>大さじ2</b>、油 大さじ1.5</li>
+    <li>キャベツがあれば一掴み（チャーシューと一緒に炒めて取り出す）</li>
+  </ul>
+  <h2>手順</h2>
+  <ol>
+    <li>麺は袋の上から軽く揉み、レンチン<b>40〜50秒</b></li>
+    <li>粉ソースは<b>水大さじ2に先に溶かして</b>液体ソースにしておく</li>
+    <li>鍋を煙が出るまで熱し、油を回して膜を作る</li>
+    <li>チャーシューを30秒炒めて<b>一度取り出す</b>（タレの糖分で焦げやすい）</li>
+    <li>麺を広げて入れ、<b>30〜60秒ぜんぜん触らない</b>。焼き目がついたら一度だけ大きく返す</li>
+    <li>溶いたソースを縁から入れ、蓋をして30秒蒸らす</li>
+    <li>蓋を取り、ほぐしてチャーシューを戻し、手早く混ぜて完成</li>
+  </ol>
+</div>
+
+<!-- 3 回鍋肉風キャベツ -->
+<div class="page" id="p3">
+  <h1>回鍋肉風キャベツ</h1>
+  <p class="meta">ザク切りキャベツ＋チャーシュー／鉄鍋・強火</p>
+  <h2>材料（タレは小皿に合わせておく）</h2>
+  <ul class="ing">
+    <li>甜麺醤 大さじ1.5、豆板醤 小さじ1、オイスターソース 小さじ1</li>
+    <li>酒 大さじ1、醤油 小さじ1、砂糖 小さじ1</li>
+    <li>ザク切りキャベツ 1袋、チャーシュー 適量、にんにく・生姜 少々</li>
+  </ul>
+  <h2>手順</h2>
+  <ol>
+    <li>鉄鍋をよく熱し、油を回す</li>
+    <li>にんにく・生姜→キャベツを<b>あまり動かさず焼き付ける</b>（縁に焦げ目がつくのが旨み）</li>
+    <li>チャーシューを加えて温める程度に</li>
+    <li>タレを回し入れ、全体に絡めてすぐ火を止める</li>
+  </ol>
+  <p class="meta">コチュジャンで代用すると甘め・韓国寄り（その場合は砂糖なし）</p>
+</div>
+
+<!-- 4 チンゲン菜 -->
+<div class="page" id="p4">
+  <h1>チンゲン菜のオイスターソース炒め</h1>
+  <p class="meta">鉄鍋の油慣らしにもなる一品</p>
+  <h2>材料（タレは小皿に合わせておく）</h2>
+  <ul class="ing">
+    <li>オイスターソース 大さじ1、水 大さじ1、酒 大さじ1</li>
+    <li>鶏ガラスープの素 小さじ1/2、砂糖 ひとつまみ、ごま油 少々</li>
+    <li>チンゲン菜、にんにく 少々</li>
+  </ul>
+  <h2>手順</h2>
+  <ol>
+    <li>鉄鍋を熱して油を回し、にんにくの香りを出す</li>
+    <li><b>茎を先に</b>炒め、次に葉を入れる（強火）</li>
+    <li>タレと酒を入れ、短く蒸し炒めにする</li>
+    <li>ごま油を回して完成。醤油は原則いらない</li>
+  </ol>
+</div>
+
+<!-- 5 無限キャベツ -->
+<div class="page" id="p5">
+  <h1>無限キャベツ風</h1>
+  <p class="meta">レンジだけ／和えるだけ</p>
+  <h2>材料</h2>
+  <ul class="ing">
+    <li>ザク切りキャベツ 1袋（¥100のやつ）</li>
+    <li>鶏ガラスープの素、ごま油、塩昆布、白ごま</li>
+    <li>仕上げに<b>山椒ふりかけ</b>（これが決め手）</li>
+  </ul>
+  <h2>手順</h2>
+  <ol>
+    <li>キャベツをレンジでしんなりするまで加熱する</li>
+    <li>熱いうちに鶏ガラ・ごま油・塩昆布・白ごまで和える</li>
+    <li>山椒ふりかけを振って完成</li>
+  </ol>
+</div>
+
+<div class="nav">
+  <span>◀ 前へ（←キー）</span>
+  <span class="pos" id="pos">一覧</span>
+  <span>次へ ▶（→キー）</span>
+</div>
+
+<script>
+  var total = 6, cur = 0;
+  var names = ["一覧","チャーハン","焼きそば","回鍋肉風キャベツ","チンゲン菜炒め","無限キャベツ風"];
+  function show(n){
+    cur = (n + total) % total;
+    for (var i=0;i<total;i++){
+      document.getElementById("p"+i).classList.toggle("active", i===cur);
+    }
+    document.getElementById("pos").textContent =
+      cur===0 ? "一覧" : (cur + " / " + (total-1) + "　" + names[cur]);
+  }
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight") show(cur+1);
+    else if (e.key === "ArrowLeft") show(cur-1);
+    else if (e.key === "Home") show(0);
+    else {
+      var d = parseInt(e.key, 10);
+      if (!isNaN(d) && d >= 0 && d < total) show(d);
+    }
+  });
+  document.addEventListener("click", function(e){
+    var li = e.target.closest ? e.target.closest("[data-go]") : null;
+    if (li) { show(parseInt(li.getAttribute("data-go"),10)); return; }
+    var w = window.innerWidth;
+    if (e.clientX < w/3) show(cur-1); else if (e.clientX > w*2/3) show(cur+1);
+  });
+</script>
+</body>
+</html>
