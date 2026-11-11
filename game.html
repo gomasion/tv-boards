@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>的あてチャレンジ | Quest 3 WebXR</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#0b1020; font-family: sans-serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  #hud {
+    position:fixed; top:10px; left:50%; transform:translateX(-50%);
+    color:#fff; text-align:center; z-index:10; pointer-events:none;
+    text-shadow:0 1px 3px rgba(0,0,0,.8); width:94%;
+  }
+  #hud h1 { font-size:20px; margin:4px 0; }
+  #status { font-size:16px; margin:2px 0; }
+  #msg { font-size:14px; opacity:.9; min-height:1.2em; }
+  #startBtn {
+    pointer-events:auto; margin-top:8px; font-size:17px; padding:10px 26px;
+    border:none; border-radius:999px; background:#ffcf3f; color:#222; font-weight:bold; cursor:pointer;
+  }
+  #cross {
+    position:fixed; left:50%; top:50%; transform:translate(-50%,-50%);
+    color:#fff; font-size:22px; z-index:9; pointer-events:none; opacity:.85;
+    text-shadow:0 1px 3px rgba(0,0,0,.8);
+  }
+  #VRButton { z-index:20 !important; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud">
+  <h1>🎯 的あてチャレンジ</h1>
+  <div id="status">スコア 0 ・ 残り 60秒</div>
+  <div id="msg">Quest 3なら「VRで遊ぶ」から入ってね。PC・スマホでもクリックで遊べるよ</div>
+  <button id="startBtn">スタート</button>
+</div>
+<div id="cross">＋</div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
